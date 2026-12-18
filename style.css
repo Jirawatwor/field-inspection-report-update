@@ -1409,20 +1409,12 @@ input.tr-cell-yellow:focus {
 
 /* =====================================================================
    RESPONSIVE DESIGN (SCREEN ONLY)
-   - Tablet / iPad: 768px - 1023px (Portrait & Landscape)
-   - Mobile / Smartphone: 320px - 767px (Portrait & Landscape)
-   - Desktop >= 1024px: รักษารูปแบบเดิม 100%
+- Tablet / iPad: 768px - 1023px
+- Mobile / Smartphone: 320px - 767px
    ===================================================================== */
 @media screen and (max-width: 1023px) {
-  .control-bar {
-    width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
-  }
-
+  /* Collapsible Control Panel สำหรับ iPad และ Mobile เพื่อไม่ให้บังเนื้อหารายงาน */
   .control-container {
-    width: 100%;
-    max-width: 100%;
     padding: 8px 14px;
     flex-direction: column;
     align-items: stretch;
@@ -1431,36 +1423,25 @@ input.tr-cell-yellow:focus {
 
   .control-top-row {
     width: 100%;
-    min-width: 0;
-  }
-
-  .brand-area {
-    flex: 1 1 auto;
-    min-width: 0;
   }
 
   .mobile-menu-toggle {
     display: inline-flex;
-    min-height: 38px;
+    min-height: 40px;
     padding: 6px 12px;
     font-size: 13px;
     font-weight: 600;
-    flex-shrink: 0;
   }
 
   .toolbar-actions {
     display: none;
-    width: 100%;
-    min-width: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
     padding-top: 8px;
     border-top: 1px solid #334155;
-    max-height: 74vh;
+    max-height: 72vh;
     overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
   }
 
   .control-bar.menu-open .toolbar-actions,
@@ -1472,77 +1453,57 @@ input.tr-cell-yellow:focus {
     display: none;
   }
 
-  /* เมนูเลือกหน้ารายงาน 1-5: เลื่อนแนวนอนได้โดยไม่ดันหน้าเว็บล้น */
   .view-tabs {
     width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    display: flex;
-    flex-wrap: nowrap;
     overflow-x: auto;
-    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
     gap: 4px;
-    padding: 4px;
   }
 
   .tab-btn {
-    flex: 0 0 auto;
-    min-height: 38px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    white-space: nowrap;
+    flex: 1 0 auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
   }
 
-  /* กลุ่มเครื่องมือบน iPad/Tablet: 2 คอลัมน์สมดุล */
   .toolbar-group {
     width: 100%;
-    min-width: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
-  }
-
-  .toolbar-group > * {
-    min-width: 0;
-    max-width: 100%;
   }
 
   .toolbar-group-sheets {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 8px;
-    align-items: stretch;
   }
 
   .sheet-url-input {
     width: 100% !important;
-    min-width: 0 !important;
-    min-height: 40px;
-    font-size: 14px !important;
-    padding: 6px 10px !important;
+    min-height: 44px;
+    font-size: 16px !important;
+    padding: 8px 12px !important;
   }
 
   .sheets-action-row {
-    width: 100%;
-    min-width: 0;
     display: grid;
-    grid-template-columns: minmax(90px, 110px) minmax(0, 1fr);
+    grid-template-columns: 110px 1fr;
     gap: 8px;
+    width: 100%;
   }
 
   .sheet-set-select {
     width: 100% !important;
-    min-width: 0 !important;
-    min-height: 40px;
-    font-size: 14px !important;
-    padding: 6px 8px !important;
+    min-height: 44px;
+    font-size: 16px !important;
+    padding: 8px 10px !important;
   }
 
   .toolbar-group-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
@@ -1550,27 +1511,17 @@ input.tr-cell-yellow:focus {
     grid-column: 1 / -1;
   }
 
-  /* ปุ่มและ Label ในเมนู: ตัดบรรทัดได้เมื่อพื้นที่แคบ ไม่ล้นขวา */
   .control-bar .btn,
   .control-bar .toggle-edit {
-    width: 100%;
-    min-width: 0;
-    min-height: 40px;
+    min-height: 44px;
     justify-content: center;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.25;
-    padding: 7px 10px;
-    white-space: normal;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    font-size: 13.5px;
+    padding: 8px 12px;
   }
 
   .helper-strip {
-    width: 100%;
     padding: 5px 14px;
     font-size: 11.5px;
-    min-width: 0;
   }
 
   /* Workspace & A4 Scaling บน iPad */
@@ -1587,7 +1538,7 @@ input.tr-cell-yellow:focus {
     gap: 14px;
   }
 
-  /* iPad Portrait (768px - 1023px): ปรับ 3 คอลัมน์เป็น 2 คอลัมน์เพื่อไม่ให้บีบ */
+  /* iPad Portrait (768px - 899px): ปรับ 3 คอลัมน์เป็น 2 คอลัมน์เพื่อไม่ให้บีบ */
   .tech-grid-3col {
     grid-template-columns: 1fr 1fr;
   }
@@ -1613,10 +1564,6 @@ input.tr-cell-yellow:focus {
 
 /* ================= MOBILE / SMARTPHONE (320px - 767px) ================= */
 @media screen and (max-width: 767px) {
-  .control-container {
-    padding: 8px 10px;
-  }
-
   .brand-area h1 {
     font-size: 13.5px;
   }
@@ -1626,57 +1573,8 @@ input.tr-cell-yellow:focus {
     padding: 2px 6px;
   }
 
-  .mobile-menu-toggle {
-    min-height: 36px;
-    padding: 5px 10px;
-    font-size: 12.5px;
-  }
-
-  /* Tool Menu บนมือถือ: จัดเรียง 1-2 คอลัมน์ให้พอดีจอ ไม่ล้นแน่นอน */
-  .toolbar-group,
-  .toolbar-group-sheets,
-  .toolbar-group-actions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-  }
-
-  .view-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    overflow-x: visible;
-    gap: 5px;
-  }
-
-  .tab-btn {
-    flex: 1 1 calc(33.333% - 5px);
-    min-width: 0;
-    min-height: 36px;
-    padding: 6px 6px;
-    font-size: 12px;
-    text-align: center;
-    white-space: normal;
-  }
-
-  .sheet-url-input,
-  .sheet-set-select {
-    font-size: 16px !important;
-    min-height: 42px;
-  }
-
-  .sheets-action-row {
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-    gap: 7px;
-  }
-
-  .control-bar .btn,
-  .control-bar .toggle-edit {
-    min-height: 42px;
-    font-size: 13px;
-    padding: 8px 10px;
-  }
-
   .helper-strip {
-    padding: 4px 10px;
+    padding: 4px 12px;
     font-size: 11px;
   }
 
@@ -1920,21 +1818,13 @@ input.tr-cell-yellow:focus {
   .pdf-raw-textarea {
     min-height: 180px;
   }
-}
 
-/* ================= SMALL MOBILE (320px - 429px) ================= */
-@media screen and (max-width: 429px) {
-  .brand-area h1 {
-    font-size: 12.5px;
+  .toolbar-group {
+    grid-template-columns: 1fr;
   }
 
-  .tab-btn {
-    flex: 1 1 calc(50% - 5px);
-    font-size: 11.5px;
-  }
-
-  .sheets-action-row {
-    grid-template-columns: minmax(0, 1fr);
+  .toolbar-group-actions {
+    grid-template-columns: 1fr;
   }
 }
 
